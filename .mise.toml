@@ -1,0 +1,5 @@
+# What the k3d test needs, in a sandbox and in CI.
+[tools]
+task = "3.55.0"
+k3d = "5.9.0"
+kubectl = "1.35.12" # the minor version of the k3s that this k3d starts
