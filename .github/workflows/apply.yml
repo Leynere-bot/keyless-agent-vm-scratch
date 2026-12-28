@@ -1,0 +1,28 @@
+# Stands for a repo's apply: only I start it, and its job waits for my approval, in an environment that only I can approve
+# and that only main can use. It changes nothing.
+name: apply
+run-name: "apply: ${{ inputs.what }}"
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to apply
+        type: choice
+        options: [nothing, nothing-else]
+        default: nothing
+permissions: {}
+concurrency:
+  group: apply
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: apply
+    steps:
+      - name: Stand-in for the apply
+        env:
+          WHAT: ${{ inputs.what }}
+          KEY: ${{ secrets.APPLY_KEY }}
+        run: |
+          echo "applied: $WHAT"
+          if [ -n "$KEY" ]; then echo "the environment's credential is here"; else echo "no credential"; fi

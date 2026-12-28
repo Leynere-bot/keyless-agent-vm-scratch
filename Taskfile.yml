@@ -1,0 +1,12 @@
+version: "3"
+
+tasks:
+  setup:
+    desc: Install the pinned tools
+    cmds:
+      - mise install
+
+  k3d:
+    desc: Start a one-node Kubernetes cluster, write and read in it, delete it (needs Docker)
+    cmds:
+      - bash scripts/k3d-test.sh
